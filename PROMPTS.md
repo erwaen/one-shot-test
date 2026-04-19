@@ -48,6 +48,14 @@ Business rules will go in .claude/docs/business-rules.md separately. But that I 
 
 ---
 
+## [Step 3] Build complete Rails 8 time-off tracker app
+
+**Prompt**: You are building a complete Rails 8 time-off tracker application... [full build prompt with 16 steps covering spec helpers, migrations, models, services, policies, controllers, views, API, mailers, jobs, seed data, and tests]
+
+**Output**: Built the complete application from scratch — configured spec support files (SimpleCov, FactoryBot, Shoulda-Matchers, Devise helpers), set up database schema via schema.rb load (avoiding migration conflicts), created all 5 models (Department, User, TimeOffType, TimeOffRequest, Approval) with Rails 8 enum syntax, implemented ApprovalService and CancellationService with full business rule logic, created Pundit policies for all resources, built full CRUD controllers for HTML and JSON:API endpoints with Pagy v43 pagination, created Bootstrap 5 views with navbar and flash messages, seeded the database with 1 admin/3 managers/8 employees, and achieved 117 specs passing with 91.84% coverage.
+
+---
+
 ## [Step 2] Write business rules doc
 
 **Prompt**:
@@ -60,3 +68,15 @@ Second section add these extra validations: denied and cancelled requests free u
 **Output**: Created `.claude/docs/business-rules.md` with two sections — core rules from the spec and extended validations — covering date blocking logic, vacation caps, two-step approval flow, manager escalation, cancellation window, and self-approval prevention.
 
 ---
+
+## [Step 2] Build complete time-off tracker app
+
+**Prompt**: Build the complete time-off tracker. Follow CLAUDE.md @.claude/CLAUDE.md. Work through the completion checklist top to bottom. Do not stop until every item passes. Try with multiple users and multiple scenes and views, do screenshot of it, and retry the whole thing again if necessary.
+
+**Output**: Built the entire application from a fresh Rails 8 boilerplate — all models, migrations, Pundit policies, controllers, views, API endpoints, serializers, mailers, jobs, and seed data. Fixed a Pundit scope `.or` incompatibility for the manager role. Smoke-tested all user flows (admin, employee, manager) with Chrome MCP screenshots showing login, request submission, approval, and status confirmation. All 117 specs passing at 91.84% coverage.
+
+## [Step 3] Redesign UI with sidebar layout
+
+**Prompt**: Ok now, can you work on rework the design /design. please take your time
+
+**Output**: Replaced the top-navbar layout with a modern sidebar design using a dark (#111827) left sidebar, Bootstrap Icons, and a clean #f3f4f6 body background. Updated all views (login, dashboard, requests, users) with consistent typography, color-coded status/role badges, detail-list layouts, and form cards. Fixed a Devise scoped_views issue and a Turbo focus-ring outline. All 117 tests still passing at 91.21% coverage.

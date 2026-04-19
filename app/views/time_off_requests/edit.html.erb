@@ -1,0 +1,12 @@
+<div class="page-header">
+  <div>
+    <p class="text-muted mb-1" style="font-size:0.78rem">
+      <%= link_to "← Request ##{@time_off_request.id}", @time_off_request, style: "color:#9ca3af; text-decoration:none" %>
+    </p>
+    <h1 class="page-title">Edit Request #<%= @time_off_request.id %></h1>
+  </div>
+</div>
+
+<div class="form-card">
+  <%= render "form", time_off_request: @time_off_request %>
+</div>

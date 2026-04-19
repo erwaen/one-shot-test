@@ -1,10 +1,325 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * Time Off Tracker — custom overrides (Bootstrap 5 base)
  */
+
+/* ─── Variables ───────────────────────────────────────── */
+:root {
+  --sidebar-width: 240px;
+  --sidebar-bg: #111827;
+  --sidebar-text: rgba(255, 255, 255, 0.60);
+  --sidebar-text-hover: #ffffff;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.08);
+  --accent: #4f6ef7;
+  --body-bg: #f3f4f6;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--body-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ─── Sidebar ─────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px 16px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  text-decoration: none;
+}
+.sidebar-brand:hover { color: #ffffff; }
+
+.sidebar-brand-icon {
+  width: 32px;
+  height: 32px;
+  background-color: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 10px 8px;
+}
+
+.sidebar-section {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.25);
+  padding: 14px 10px 4px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: background 0.12s, color 0.12s;
+  margin-bottom: 2px;
+}
+.sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.sidebar-link.active {
+  background-color: rgba(79, 110, 247, 0.18);
+  color: #fff;
+}
+.sidebar-link .si {
+  font-size: 0.95rem;
+  width: 16px;
+  text-align: center;
+  opacity: 0.7;
+}
+.sidebar-link.active .si,
+.sidebar-link:hover .si { opacity: 1; }
+
+.sidebar-footer {
+  padding: 14px 16px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.sidebar-user-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+.sidebar-user-meta {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.38);
+  margin-top: 2px;
+}
+.sidebar-signout {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+}
+.sidebar-signout:hover { color: #fff; }
+
+/* ─── Layout ──────────────────────────────────────────── */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 2.5rem;
+  outline: none;
+}
+
+/* ─── Page header ─────────────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+.page-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+/* ─── Flash ───────────────────────────────────────────── */
+.flash-area { margin-bottom: 1.5rem; }
+
+/* ─── Content card ────────────────────────────────────── */
+.content-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ─── Table card ──────────────────────────────────────── */
+.table-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.table-card .table { margin-bottom: 0; }
+.table-card .table thead th {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #6b7280;
+  padding: 10px 16px;
+}
+.table-card .table tbody td {
+  padding: 11px 16px;
+  vertical-align: middle;
+  border-color: #f3f4f6;
+  font-size: 0.86rem;
+  color: #374151;
+}
+.table-card .table-hover tbody tr:hover td { background-color: #f9fafb; }
+.table-card .table tbody td:last-child { white-space: nowrap; }
+
+/* ─── Status badges ───────────────────────────────────── */
+.badge-status {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+  text-transform: capitalize;
+}
+.badge-pending    { background: #fef3c7; color: #92400e; }
+.badge-approved   { background: #d1fae5; color: #065f46; }
+.badge-denied     { background: #fee2e2; color: #991b1b; }
+.badge-cancelled  { background: #f3f4f6; color: #6b7280; }
+.badge-manager_approved { background: #dbeafe; color: #1e40af; }
+
+/* Role badges */
+.badge-role {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+}
+.badge-employee { background: #f3f4f6; color: #374151; }
+.badge-manager  { background: #dbeafe; color: #1e40af; }
+.badge-admin    { background: #ede9fe; color: #5b21b6; }
+
+/* ─── Detail layout ───────────────────────────────────── */
+.detail-list { list-style: none; padding: 0; margin: 0; }
+.detail-item {
+  display: flex;
+  padding: 11px 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.875rem;
+}
+.detail-item:last-child { border-bottom: none; }
+.detail-label {
+  width: 160px;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  padding-top: 2px;
+}
+.detail-value { color: #111827; flex: 1; }
+
+/* ─── Action row ──────────────────────────────────────── */
+.action-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 1.25rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid #f3f4f6;
+}
+
+/* ─── Form card ───────────────────────────────────────── */
+.form-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 2rem;
+  max-width: 540px;
+}
+
+/* ─── Login ───────────────────────────────────────────── */
+.login-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(140deg, #0f172a 0%, #1e1b4b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+}
+.login-brand-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 1.25rem;
+}
+
+/* ─── Stat cards ──────────────────────────────────────── */
+.stat-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+}
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+}

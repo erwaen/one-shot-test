@@ -1,0 +1,40 @@
+<div class="page-header">
+  <div>
+    <p class="text-muted mb-1" style="font-size:0.78rem">
+      <%= link_to "← Users", users_path, style: "color:#9ca3af; text-decoration:none" %>
+    </p>
+    <h1 class="page-title"><%= @user.full_name %></h1>
+  </div>
+  <% if policy(@user).update? %>
+    <%= link_to edit_user_path(@user), class: "btn btn-sm btn-outline-secondary" do %>
+      <i class="bi bi-pencil"></i> Edit
+    <% end %>
+  <% end %>
+</div>
+
+<div class="content-card">
+  <ul class="detail-list">
+    <li class="detail-item">
+      <span class="detail-label">Email</span>
+      <span class="detail-value"><%= @user.email %></span>
+    </li>
+    <li class="detail-item">
+      <span class="detail-label">Role</span>
+      <span class="detail-value">
+        <span class="badge-role badge-<%= @user.role %>"><%= @user.role.titleize %></span>
+      </span>
+    </li>
+    <li class="detail-item">
+      <span class="detail-label">Department</span>
+      <span class="detail-value"><%= @user.department&.name || "—" %></span>
+    </li>
+    <li class="detail-item">
+      <span class="detail-label">Manager</span>
+      <span class="detail-value"><%= @user.manager&.full_name || "—" %></span>
+    </li>
+    <li class="detail-item">
+      <span class="detail-label">Annual Allowance</span>
+      <span class="detail-value fw-semibold"><%= @user.vacation_days_per_year %> days</span>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,37 @@
+<div class="login-card">
+  <div class="login-brand-icon">
+    <i class="bi bi-calendar-check"></i>
+  </div>
+
+  <h1 class="h5 fw-bold text-dark mb-1">Welcome back</h1>
+  <p class="text-muted mb-4" style="font-size:0.85rem">Sign in to Time Off Tracker</p>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <div class="mb-3">
+      <%= f.label :email, class: "form-label fw-semibold", style: "font-size:0.82rem" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email",
+            class: "form-control", placeholder: "you@company.com" %>
+    </div>
+
+    <div class="mb-4">
+      <%= f.label :password, class: "form-label fw-semibold", style: "font-size:0.82rem" %>
+      <%= f.password_field :password, autocomplete: "current-password",
+            class: "form-control", placeholder: "••••••••" %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <div class="mb-4 d-flex align-items-center justify-content-between">
+        <div class="form-check mb-0">
+          <%= f.check_box :remember_me, class: "form-check-input" %>
+          <%= f.label :remember_me, class: "form-check-label", style: "font-size:0.82rem" %>
+        </div>
+        <% if devise_mapping.recoverable? && controller_name != "passwords" %>
+          <%= link_to "Forgot password?", new_password_path(resource_name),
+                style: "font-size:0.82rem; color: #4f6ef7; text-decoration:none" %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= f.submit "Sign in", class: "btn btn-primary w-100 fw-semibold" %>
+  <% end %>
+</div>
