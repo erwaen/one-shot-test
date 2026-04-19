@@ -1,14 +1,11 @@
 # PROMPTS.md — Development Prompt Log
 
 All prompts used during development, in chronological order.
+Tool: Claude Code (claude-sonnet-4-6)
 
 ---
 
-## First prompt: Setup Prompts
-
-**Tool**: Claude code
-**Model**: Sonnet 4.6
-**What**: Designed the `.claude/` folder structure and wrote all skill files.
+## [Step 1] Setup .claude folder and skills
 
 **Prompt**:
 ```
@@ -37,7 +34,7 @@ Background jobs: Sidekiq + ActiveJob
 
 Testing: RSpec + FactoryBot + Shoulda-Matchers + SimpleCov, request specs only, 90%+ coverage on models and services
 
-Frontend: ERB views + Bootstrap 5 via CDN, no build step. No react neither Vue 
+Frontend: ERB views + Bootstrap 5 via CDN, no build step. No react neither Vue
 
 API: JSON:API compliant under /api/v1, plain Ruby serializers, Pagy for pagination
 Database: PostgreSQL
@@ -47,11 +44,19 @@ Service objects: plain Ruby in app/services/, 'call' class method, always return
 Business rules will go in .claude/docs/business-rules.md separately. But that I will define it later. So do not create it yet.
 ```
 
+**Output**: Created the full `.claude/` folder structure with `CLAUDE.md` (autonomy rules, stack, conventions, completion checklist), and six skill files: `scaffold-model`, `scaffold-controller`, `build-approval-workflow`, `gen-tests`, `seed-db`, `gen-api-docs`.
+
 ---
 
-## Second prompt: build the business-rules
+## [Step 2] Write business rules doc
+
+**Prompt**:
+```
 Can you write `.claude/docs/business-rules.md` for me? Two sections.
 First section is the core rules from the following spec: no time off in the past, flag overlapping requests, annual vacation day limits, approval rules vary by duration, manager hierarchy validation.
 Second section add these extra validations: denied and cancelled requests free up the dates, only pending and approved block a range. Vacation cap is 20 days default but admins can override per employee. Requests over 5 days need manager approval first then admin. If the manager is on vacation it goes straight to admin. Employees can cancel an approved request up to 10 days before it starts. Nobody can approve their own request.
+```
+
+**Output**: Created `.claude/docs/business-rules.md` with two sections — core rules from the spec and extended validations — covering date blocking logic, vacation caps, two-step approval flow, manager escalation, cancellation window, and self-approval prevention.
 
 ---

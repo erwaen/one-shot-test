@@ -18,6 +18,7 @@ These rules apply for the entire session. Never break them.
 - **After every Ruby file:** run `rubocop -a` on it before moving to the next step.
 - **After every migration:** run `rails db:migrate` immediately.
 - **After every spec file:** run `rspec <file>` and fix failures before continuing.
+- **After every user prompt:** append an entry to `PROMPTS.md` — include the user's exact message and a short summary (2–3 sentences) of what you generated or changed.
 
 ---
 
@@ -70,6 +71,17 @@ These rules apply for the entire session. Never break them.
 - Plain Ruby serializers in `app/serializers/` — no extra gems
 - Pagination via `pagy`
 - Error responses: 401 / 403 / 422 with JSON body
+
+**PROMPTS.md**
+- Append one entry per user prompt — every message the user sends, no exceptions
+- Format:
+  ```
+  ## [Step N] [Short title]
+  **Prompt**: <user's exact message>
+  **Output**: <2–3 sentence summary of what was generated or changed>
+  ```
+- Tool is always Claude Code — no need to repeat it per entry
+- Keep entries in chronological order
 
 **Testing**
 - Request specs for every controller action — not controller specs
