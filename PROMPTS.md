@@ -80,3 +80,9 @@ Second section add these extra validations: denied and cancelled requests free u
 **Prompt**: Ok now, can you work on rework the design /design. please take your time
 
 **Output**: Replaced the top-navbar layout with a modern sidebar design using a dark (#111827) left sidebar, Bootstrap Icons, and a clean #f3f4f6 body background. Updated all views (login, dashboard, requests, users) with consistent typography, color-coded status/role badges, detail-list layouts, and form cards. Fixed a Devise scoped_views issue and a Turbo focus-ring outline. All 117 tests still passing at 91.21% coverage.
+
+## [Step 4] Add letter_opener gem
+
+**Prompt**: Install the letter_opener gem in the development group and configure config/environments/development.rb to use it as the delivery method with perform_deliveries: true. This will automatically open a browser tab showing the email every time one is enqueued.
+
+**Output**: Added `gem "letter_opener"` to the development group in Gemfile and ran `bundle install`. Configured `config/environments/development.rb` with `delivery_method: :letter_opener` and `perform_deliveries: true`. Restarted the server so the changes take effect.
