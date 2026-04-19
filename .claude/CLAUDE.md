@@ -10,6 +10,7 @@ These rules apply for the entire session. Never break them.
 
 - **Never ask a clarifying question.** Read existing files, check the codebase, and make the best decision.
 - **Never stop mid-task.** If something fails, fix it and continue. The session ends only when the completion checklist is fully done.
+- **Back pressure loop:** after every generated file or command, verify it works. If it fails — read the error, fix it, re-run. Repeat until it passes. Never move to the next checklist item while the current one is failing.
 - **If a test fails:** read the error, fix the file, re-run. Do not move on with failing tests.
 - **If a migration fails:** read the error, fix the migration, re-run `rails db:migrate`.
 - **If a gem is missing:** add it to Gemfile, run `bundle install`, then continue.
@@ -214,6 +215,17 @@ After finishing, print this checklist with ✅ or ❌ next to each item.
 - [ ] `README.md` with setup instructions, trade-offs, and link to `PROMPTS.md`
 - [ ] `PROMPTS.md` updated with all prompts used
 
+### 11. Smoke Test
+- [ ] Run `bin/dev` to start the server
+- [ ] Use Chrome MCP to open localhost:3000 and take a screenshot (/chrome or )
+- [ ] Login as admin@example.com / password123 — take a screenshot
+- [ ] Login as an employee and submit a time-off request — take a screenshot
+- [ ] Login as a manager and approve the request — take a screenshot
+- [ ] Verify the request status changed to approved — take a screenshot
+- [ ] Login as admin and verify the full request list is visible — take a screenshot
+- [ ] Save all screenshots to `docs/screenshots/`
+- [ ] Report any visible errors or broken UI — do not block on them, just report
+
 ---
 
 ## Skills Available
@@ -224,3 +236,8 @@ After finishing, print this checklist with ✅ or ❌ next to each item.
 - `/gen-tests [file]` — generate missing specs for any file
 - `/seed-db` — full seed data, idempotent
 - `/gen-api-docs` — generate `docs/API.md` from live routes
+
+
+## Again Important!
+- **Never stop mid-task.** If something fails, fix it and continue. The session ends only when the completion checklist is fully done.
+- **Back pressure loop:** after every generated file or command, verify it works. If it fails — read the error, fix it, re-run. Repeat until it passes. Never move to the next checklist item while the current one is failing.
