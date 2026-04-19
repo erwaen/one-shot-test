@@ -86,3 +86,15 @@ Second section add these extra validations: denied and cancelled requests free u
 **Prompt**: Install the letter_opener gem in the development group and configure config/environments/development.rb to use it as the delivery method with perform_deliveries: true. This will automatically open a browser tab showing the email every time one is enqueued.
 
 **Output**: Added `gem "letter_opener"` to the development group in Gemfile and ran `bundle install`. Configured `config/environments/development.rb` with `delivery_method: :letter_opener` and `perform_deliveries: true`. Restarted the server so the changes take effect.
+
+## [Step 5] Test letter_opener and add email testing docs
+
+**Prompt**: Please test it, move without my help and add into the .claude, instructions related with email testing and a short extra skill for email testing
+
+**Output**: Confirmed `letter_opener` works end-to-end — submitted a vacation request as Emma Wilson, found `rich.html` saved to `tmp/letter_opener/` with subject "Time-off request submitted". Root cause of emails not firing was Sidekiq not running; fixed by adding `config.active_job.queue_adapter = :inline` in `development.rb`. Created `.claude/docs/email-testing.md` with full setup/troubleshooting reference and `.claude/skills/test-emails/SKILL.md` skill for driving email verification with Chrome MCP.
+
+## [Step 6] Switch to real Sidekiq in development with bin/dev
+
+**Prompt**: but we can run background jobs in development, so implement. run a redis too with bin/dev and this should be run the rails server and also the redis for sidekiq
+
+**Output**: Created `Procfile.dev` with three processes (web, worker, redis). Rewrote `bin/dev` as a bash script that uses foreman to start all three. Switched `development.rb` from `queue_adapter: :inline` to `queue_adapter: :sidekiq`. Updated `.claude/docs/email-testing.md` and `.claude/skills/test-emails/SKILL.md` to reflect that `bin/dev` is the single command needed.

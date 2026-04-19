@@ -31,6 +31,9 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
+  # Run background jobs via Sidekiq (started by bin/dev via Procfile.dev).
+  config.active_job.queue_adapter = :sidekiq
+
   # Open emails in browser via letter_opener instead of sending.
   config.action_mailer.delivery_method = :letter_opener
   config.action_mailer.perform_deliveries = true
