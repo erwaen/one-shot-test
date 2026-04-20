@@ -16,7 +16,7 @@ These rules apply for the entire session. Never break them.
 - **If a gem is missing:** add it to Gemfile, run `bundle install`, then continue.
 - **If a file already exists:** read it first, then extend it — never overwrite blindly.
 - **If a route already exists:** do not duplicate it — check `config/routes.rb` first.
-- **After every Ruby file:** run `rubocop -a` on it before moving to the next step.
+- **After every Ruby file:** run `rubocop -a` on it before moving to the next step. To fix all lint issues at once across the project, run `bundle exec rubocop -a` — this auto-corrects style offenses (string quotes, spacing, etc.) without changing logic.
 - **After every migration:** run `rails db:migrate` immediately.
 - **After every spec file:** run `rspec <file>` and fix failures before continuing.
 - **After every user prompt:** append an entry to `PROMPTS.md` — include the user's exact message and a short summary (2–3 sentences) of what you generated or changed.
