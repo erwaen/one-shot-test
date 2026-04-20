@@ -96,3 +96,9 @@ Second section add these extra validations: denied and cancelled requests free u
 **Prompt**: Now write the readme.md to cover these sections: Setup instructions, Where AI-assisted coding was most useful, Trade-offs due to time constraints, Future improvements, All prompts used during development, A clearly labeled example demonstrating your agentic "one-shot" development approach with back pressure. LEAVE the titles for sections 2–6 empty, fill out Setup and add a .claude folder structure section.
 
 **Output**: Rewrote README.md with full setup instructions (bundle install, db:drop/create/schema:load/seed, bin/dev explanation, test credentials, rspec, rubocop) and a new `.claude Folder Structure` section explaining CLAUDE.md, docs/, and each skill. Placeholder headings left for the remaining sections.
+
+## [Step 9] Add Docker setup
+
+**Prompt**: Please in the readme, add a docker setup, so we skip the part of the need of have postgres in our machine. Create a docker compose with postgres service and the rails app, the redis and like we have in bin/dev. And of course, add the docker compose file and Dockerfile. And add this into my prompt.
+
+**Output**: Created `Dockerfile.dev` (Ruby 3.4.6-slim, development environment, live-reload volume mount) and `docker-compose.yml` with four services — postgres:16-alpine, redis:7-alpine, web (Rails on port 3000), and worker (Sidekiq). The web entrypoint runs `db:create db:schema:load db:seed` on first boot. Updated `database.yml` with a comment explaining the DATABASE_URL fallback. Added "Option A — Docker" as the recommended setup path in README.md above the existing native instructions.
