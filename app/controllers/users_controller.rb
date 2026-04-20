@@ -33,7 +33,8 @@ class UsersController < ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(:first_name, :last_name, :email, :role, :department_id,
-                                 :manager_id, :vacation_days_per_year)
+    base = %i[first_name last_name email department_id manager_id vacation_days_per_year]
+    base += %i[role] if current_user.admin?
+    params.require(:user).permit(base)
   end
 end

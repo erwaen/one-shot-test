@@ -17,6 +17,7 @@ These rules apply for the entire session. Never break them.
 - **If a file already exists:** read it first, then extend it — never overwrite blindly.
 - **If a route already exists:** do not duplicate it — check `config/routes.rb` first.
 - **After every Ruby file:** run `rubocop -a` on it before moving to the next step. To fix all lint issues at once across the project, run `bundle exec rubocop -a` — this auto-corrects style offenses (string quotes, spacing, etc.) without changing logic.
+- **Security scan:** run `bundle exec brakeman --no-pager` after any controller or strong-params change. Zero warnings is the target. The most common finding is permitting sensitive keys (e.g. `:role`) for all users — scope them behind a role check (`current_user.admin?`) instead of permitting unconditionally.
 - **After every migration:** run `rails db:migrate` immediately.
 - **After every spec file:** run `rspec <file>` and fix failures before continuing.
 - **After every user prompt:** append an entry to `PROMPTS.md` — include the user's exact message and a short summary (2–3 sentences) of what you generated or changed.
