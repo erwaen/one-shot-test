@@ -123,22 +123,49 @@ Skills are invoked as slash commands in Claude Code (e.g. `/scaffold-model Depar
 
 ## Where AI-Assisted Coding Was Most Useful
 
+AI-assisted coding proved most valuable for boilerplate generation and repetitive tasks. The `/scaffold-model` skill generated all five models, migrations, factories, and model specs in a single pass, eliminating hours of repetitive typing. Similarly, the `/gen-tests` skill generated request specs for every controller action across all three roles in one shot. This worked very well. The `/seed-db` skill produced  seed wiht the right amount of data covering all roles and departments. The API controllers, serializers, and HTML views followed strict conventions that AI could implement consistently without style drift. In contrast, the work that required the most manual focus and iteration included the `ApprovalService` two-step logic, the manager-on-vacation escalation edge case, the cancellation window validation, and the Pundit scope for the manager role. these architectural decisions and business logic details needed careful reading and multiple back-pressure loops to get right.
+
 ---
 
 ## Trade-offs Due to Time Constraints
+
+- **Claude Code subscription limit** — as mentioned in the agentic section, I attempted the full build twice (once without Chrome MCP, once with it), which consumed tokens quickly and I had to wait 5 hours before trying again.
+
+- **One-shot constraint** — for building a complete project from requirements with AI, the approach is more than sufficient. I think the biggest trade-off was the "one-shot" requirement itself, and that is exactly what I tried to demonstrate here. In a real project, I would spend 10–20 minutes writing down everything I have in mind, put it into `CLAUDE.md`, and then iterate over time. Adding more instructions to the `.claude/` folder to make the agent increasingly autonomous throughout the project's life. At the beginning it was hard to anticipate every edge case where the agent might get stuck or make a wrong decision, so I had to add more autonomy rules to prevent it from stopping. But I learned a lot through the process.
 
 ---
 
 ## Future Improvements
 
+- **JWT authentication for the API**: replace HTTP Basic Auth with short-lived JWT tokens and a refresh token flow.
+- **Swagger/OpenAPI spec**:  add `rswag` so the API is self-documenting and testable via a browser UI.
+- **Manager notification emails**: Currently, only employees and admins receive emails. Managers should be notified when a direct report submits a new request. Based on the project requirements, only employee notifications were explicitly required — the admin notification was an extra decision made during implementation.
+- **Calendar view (UX)** — a big monthly calendar showing approved/pending time-off across the team would make scheduling conflicts immediately visible.
+- **Delegation** — allow a manager to temporarily delegate approval authority to another manager if they are on vacation, instead of always escalating to admin.
+- **Slack / webhook notifications** — as an alternative or complement to email, push notifications to a Slack channel when a request needs action.
+- **Rate limiting on the API**. 
+- **Docker Compose setup** — containerize the app, Sidekiq, Redis, and PostgreSQL so the dev environment can be started with a single `docker compose up`.
+- **Remove Checklist from CLAUDE.md**
+
+
 ---
 
 ## All Prompts Used During Development
 
-See [`PROMPTS.md`](PROMPTS.md) for the full development prompt log — every prompt is recorded in chronological order with a summary of what was generated or changed.
+See [`PROMPTS.md`](PROMPTS.md) for the full development prompt log — every prompt is recorded in chronological order with a summary of what was generated or changed. The output is a summary.
 
 ---
 
 ## Agentic "One-Shot" Development with Back Pressure
 
----
+I started by writing a prompt based on the given project requirements to set up the Claude configuration, explaining the project scope, putting the checklist in [`CLAUDE.md`](.claude/CLAUDE.md), how Claude should move around the project, and that it should verify everything it generates. I also guided it through generating different skills that it could use, for example when creating a new model or controller. You can see this on the first prompt in [`PROMPTS.md`](PROMPTS.md).
+
+Then, because the setup should be independent of the business logic, I decided to incorporate the business rules later as a second prompt. The whole Claude setup already knew it had to work independently and retry until problems are fixed. I also wanted to think through the extra business logic separately before handing it to the agent. This second prompt is also in PROMPTS.md.
+
+Third, I ran the fully autonomous build command (third prompt in PROMPTS.md) so the agent could go on its own. At first the agent finished in 22 minutes, but I had forgotten to give it the Chrome MCP, so it didn't test the UI part and there was an error with a Devise controller. On the second try it took 40 minutes and produced screenshots of all the flows. It looks like it covered all the cases and the application works end to end. There are still some minor UI inconsistencies. for example, when a manager accepts an employee's time-off request, the approve button should disappear and only the cancel button should remain.
+
+Lastly, I made small follow-up changes that you can see in the rest of the prompts, modernizing the UI to my preference (see `.claude/skills/design/SKILL.md`), adding `letter_opener` so I can see email previews in the browser, setting up `bin/dev` so everything starts with a single command, and creating a README template.
+
+For a second example of agentic behavior, the UI redesign prompt also ran fully autonomously — the agent iterated through all views, took screenshots, and adjusted until it looked consistent. This suggests that for future large features, the same one-shot approach would work well, as long as the feature is well-specified in `CLAUDE.md` with its own checklist.
+
+Something I regret not including was an instruction allowing the agent to create its own skills and rewrite CLAUDE.md as new things are implemented. That way, once everything is done, it could expand on what was built and add extra features or edge cases by generating a new checklist autonomously. Also, due to my Claude Code Plus subscription limits, I didn't get to explore multi-agent setups.
