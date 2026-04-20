@@ -98,3 +98,9 @@ Second section add these extra validations: denied and cancelled requests free u
 **Prompt**: but we can run background jobs in development, so implement. run a redis too with bin/dev and this should be run the rails server and also the redis for sidekiq
 
 **Output**: Created `Procfile.dev` with three processes (web, worker, redis). Rewrote `bin/dev` as a bash script that uses foreman to start all three. Switched `development.rb` from `queue_adapter: :inline` to `queue_adapter: :sidekiq`. Updated `.claude/docs/email-testing.md` and `.claude/skills/test-emails/SKILL.md` to reflect that `bin/dev` is the single command needed.
+
+## [Step 7] Write README.md
+
+**Prompt**: Now write the readme.md to cover these sections: Setup instructions, Where AI-assisted coding was most useful, Trade-offs due to time constraints, Future improvements, All prompts used during development, A clearly labeled example demonstrating your agentic "one-shot" development approach with back pressure. Leave the titles for sections 3–6 empty, fill out Setup and add a .claude folder structure section.
+
+**Output**: Rewrote README.md with full setup instructions (bundle install, db:drop/create/schema:load/seed, bin/dev explanation, test credentials, rspec, rubocop) and a new `.claude Folder Structure` section explaining CLAUDE.md, docs/, and each skill. Placeholder headings left for the remaining sections.
