@@ -18,7 +18,47 @@ A Rails 8 application for employee time-off management with role-based approval 
 
 ## Setup
 
-### Prerequisites
+Two options: **Docker** (no local dependencies needed) or **native** (Ruby + PostgreSQL + Redis installed locally).
+
+---
+
+### Option A — Docker (recommended)
+
+#### Prerequisites
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker + Docker Compose v2)
+
+#### Start everything
+
+```bash
+docker compose up --build
+```
+
+This builds the app image and starts four services: `postgres`, `redis`, `web` (Rails on port 3000), and `worker` (Sidekiq). The first boot seeds the database automatically.
+
+Open `http://localhost:3000`.
+
+#### Reset the database
+
+```bash
+docker compose down -v          # removes containers and volumes
+docker compose up --build       # fresh start, re-seeds automatically
+```
+
+#### Run tests inside Docker
+
+```bash
+docker compose run --rm --entrypoint="" \
+  -e RAILS_ENV=test \
+  -e DATABASE_URL=postgres://time_off:password@postgres:5432/time_off_tracker_test \
+  web bash -c "bundle exec rails db:create db:schema:load 2>/dev/null; bundle exec rspec"
+```
+
+---
+
+### Option B — Native
+
+#### Prerequisites
 
 - Ruby 3.4+
 - PostgreSQL running locally

@@ -1,7 +1,7 @@
 {
   "RSpec": {
     "coverage": {
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/helpers/application_helper.rb": {
+      "/rails/app/helpers/application_helper.rb": {
         "lines": [
           1,
           1,
@@ -17,7 +17,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/jobs/notification_job.rb": {
+      "/rails/app/jobs/notification_job.rb": {
         "lines": [
           1,
           1,
@@ -42,7 +42,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/jobs/application_job.rb": {
+      "/rails/app/jobs/application_job.rb": {
         "lines": [
           1,
           null,
@@ -53,7 +53,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/mailers/time_off_mailer.rb": {
+      "/rails/app/mailers/time_off_mailer.rb": {
         "lines": [
           1,
           1,
@@ -94,7 +94,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/mailers/application_mailer.rb": {
+      "/rails/app/mailers/application_mailer.rb": {
         "lines": [
           1,
           1,
@@ -102,7 +102,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/models/approval.rb": {
+      "/rails/app/models/approval.rb": {
         "lines": [
           1,
           1,
@@ -114,14 +114,14 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/models/application_record.rb": {
+      "/rails/app/models/application_record.rb": {
         "lines": [
           1,
           1,
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/models/department.rb": {
+      "/rails/app/models/department.rb": {
         "lines": [
           1,
           1,
@@ -129,7 +129,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/models/time_off_request.rb": {
+      "/rails/app/models/time_off_request.rb": {
         "lines": [
           1,
           1,
@@ -224,7 +224,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/models/time_off_type.rb": {
+      "/rails/app/models/time_off_type.rb": {
         "lines": [
           1,
           1,
@@ -232,7 +232,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/models/user.rb": {
+      "/rails/app/models/user.rb": {
         "lines": [
           1,
           1,
@@ -259,7 +259,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/services/approval_service.rb": {
+      "/rails/app/services/approval_service.rb": {
         "lines": [
           1,
           1,
@@ -404,7 +404,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/services/cancellation_service.rb": {
+      "/rails/app/services/cancellation_service.rb": {
         "lines": [
           1,
           1,
@@ -434,7 +434,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/controllers/api/v1/approvals_controller.rb": {
+      "/rails/app/controllers/api/v1/approvals_controller.rb": {
         "lines": [
           1,
           1,
@@ -458,7 +458,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/controllers/api/v1/base_controller.rb": {
+      "/rails/app/controllers/api/v1/base_controller.rb": {
         "lines": [
           1,
           1,
@@ -500,7 +500,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/policies/approval_policy.rb": {
+      "/rails/app/policies/approval_policy.rb": {
         "lines": [
           1,
           1,
@@ -519,7 +519,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/policies/application_policy.rb": {
+      "/rails/app/policies/application_policy.rb": {
         "lines": [
           1,
           1,
@@ -574,7 +574,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/serializers/approval_serializer.rb": {
+      "/rails/app/serializers/approval_serializer.rb": {
         "lines": [
           1,
           1,
@@ -599,7 +599,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/controllers/api/v1/time_off_requests_controller.rb": {
+      "/rails/app/controllers/api/v1/time_off_requests_controller.rb": {
         "lines": [
           1,
           1,
@@ -650,7 +650,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/policies/time_off_request_policy.rb": {
+      "/rails/app/policies/time_off_request_policy.rb": {
         "lines": [
           1,
           1,
@@ -705,7 +705,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/serializers/time_off_request_serializer.rb": {
+      "/rails/app/serializers/time_off_request_serializer.rb": {
         "lines": [
           1,
           1,
@@ -734,7 +734,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/controllers/api/v1/users_controller.rb": {
+      "/rails/app/controllers/api/v1/users_controller.rb": {
         "lines": [
           1,
           1,
@@ -759,7 +759,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/policies/user_policy.rb": {
+      "/rails/app/policies/user_policy.rb": {
         "lines": [
           1,
           1,
@@ -790,7 +790,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/serializers/user_serializer.rb": {
+      "/rails/app/serializers/user_serializer.rb": {
         "lines": [
           1,
           1,
@@ -818,7 +818,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/controllers/approvals_controller.rb": {
+      "/rails/app/controllers/approvals_controller.rb": {
         "lines": [
           1,
           1,
@@ -838,7 +838,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/controllers/application_controller.rb": {
+      "/rails/app/controllers/application_controller.rb": {
         "lines": [
           1,
           1,
@@ -865,7 +865,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/controllers/time_off_requests_controller.rb": {
+      "/rails/app/controllers/time_off_requests_controller.rb": {
         "lines": [
           1,
           1,
@@ -958,7 +958,7 @@
           null
         ]
       },
-      "/Users/erwaen/Developer/forusall-test/time-off-tracker/app/controllers/users_controller.rb": {
+      "/rails/app/controllers/users_controller.rb": {
         "lines": [
           1,
           1,
@@ -1003,6 +1003,6 @@
         ]
       }
     },
-    "timestamp": 1776644709
+    "timestamp": 1776700940
   }
 }
